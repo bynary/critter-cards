@@ -120,7 +120,7 @@ local function printOdds()
     end
 
     if Settings.pity.enabled then
-        print(("  Pity timer: ON  (pack #%d without a %s forces one)")
+        print(("  Pity timer: ON  (after %d packs without a %s, the next pack forces one)")
             :format(Settings.pity.threshold, Settings.pity.rarity))
     else
         print("  Pity timer: OFF")

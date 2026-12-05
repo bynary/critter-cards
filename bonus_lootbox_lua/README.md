@@ -146,8 +146,10 @@ getting *Glimmoth specifically* drops from 10%/3 to 10%/4.
   table that has no Common or Uncommon entries, which is how "at least one
   Rare per pack!" works.
 * **Pity timer (bad-luck protection):** if a player goes `threshold` packs
-  without a Legendary, the next Legendary is forced. This caps the worst
-  possible losing streak. Run `simulate stingy` with pity ON and then OFF
+  in a row without a Legendary, the last card of the next pack is forced to
+  be one. With the default threshold of 10, packs 1 to 10 can all miss, but
+  pack 11 is guaranteed a Legendary. This caps the worst possible losing
+  streak. Run `simulate stingy` with pity ON and then OFF
   (menu option 8) and compare the *longest drought* line.
 
 ---

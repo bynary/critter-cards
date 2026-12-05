@@ -867,7 +867,7 @@ local function drawPacksTab()
     local dry = game.box.packsSincePityRarity
     if Settings.pity.enabled then
         local t = Settings.pity.threshold
-        text(("Packs in a row without a %s: %d   (guaranteed on pack %d)"):format(Settings.pity.rarity, dry, t),
+        text(("Packs in a row without a %s: %d   (guaranteed on pack %d)"):format(Settings.pity.rarity, dry, t + 1),
              rx + 14, py + 40, fonts.small, COLORS.text)
         setColor(COLORS.bg)
         love.graphics.rectangle("fill", rx + 14, py + 64, rw - 28, 14, 7, 7)
@@ -963,7 +963,7 @@ local function drawSimulateTab()
     local hh = H - hy - 12
     panel(MAIN_X, hy, MAIN_W, hh, "Packs between " .. plural(target))
     local maxBins = 60
-    local bins = clamp(math.max(sim.maxGap, Settings.pity.enabled and Settings.pity.threshold or 1), 1, maxBins)
+    local bins = clamp(math.max(sim.maxGap, Settings.pity.enabled and Settings.pity.threshold + 1 or 1), 1, maxBins)
     local counts, maxCount = {}, 0
     for gap, count in pairs(sim.gaps) do
         local b = math.min(gap, bins)            -- anything past the last bin piles into it
@@ -994,14 +994,15 @@ local function drawSimulateTab()
 
     local caption
     if Settings.pity.enabled then
-        local px = cx + (Settings.pity.threshold - 0.5) * bw
+        local forced = Settings.pity.threshold + 1    -- the pack the pity timer forces
+        local px = cx + (forced - 0.5) * bw
         setColor(COLORS.danger)
         love.graphics.setLineWidth(2)
         for dy = 0, ch, 10 do love.graphics.line(px, cy + dy, px, cy + math.min(dy + 5, ch)) end
         love.graphics.setLineWidth(1)
         text("pity", px + 4, cy, fonts.tiny, COLORS.danger)
         caption = ("The pity timer caps the wait at %d packs, so nothing can land right of the red line. The bar at %d is the pity timer catching unlucky streaks.")
-            :format(Settings.pity.threshold, Settings.pity.threshold)
+            :format(forced, forced)
     else
         caption = "Pity timer is OFF: the tail stretches as far as luck takes it. Each bar is shorter than the one before because a longer streak needs more misses in a row."
     end

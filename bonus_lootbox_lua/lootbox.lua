@@ -192,10 +192,11 @@ function LootBox:weightsForSlot(slot, packHasPityRarity)
 
     if isLastSlot then
         -- Pity check comes first because it is the strongest guarantee.
-        -- "+ 1" because we are asking: would THIS pack be the Nth dry pack?
+        -- Allow `threshold` dry packs in a row; the NEXT pack is forced.
+        -- With a threshold of 10: packs 1-10 can all miss, pack 11 can't.
         if s.pity.enabled
            and not packHasPityRarity
-           and self.packsSincePityRarity + 1 >= s.pity.threshold then
+           and self.packsSincePityRarity >= s.pity.threshold then
             return { [s.pity.rarity] = 1 }, "pity"
         end
 

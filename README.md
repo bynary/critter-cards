@@ -29,9 +29,9 @@ a list of experiments to try.
   under every preset.
 
 > The two versions use different random number generators, so the same seed
-> gives different packs in Lua and Java. In Java, the pity timer allows
-> `threshold` dry packs and forces the next one; in Lua, the `threshold`-th
-> dry pack itself is forced.
+> gives different packs in Lua and Java. The rules are identical: with the
+> default pity threshold of 10, packs 1 to 10 can all miss a Legendary, and
+> pack 11 is guaranteed one.
 
 ## A note on ethics
 

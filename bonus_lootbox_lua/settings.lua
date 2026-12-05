@@ -101,12 +101,12 @@ Settings.guaranteedSlot = {
 --------------------------------------------------------------------------------
 -- PITY TIMER (a.k.a. "bad luck protection")
 -- If the player opens `threshold` packs in a row without seeing `rarity`,
--- the last card of that pack is forced to be `rarity`. This caps the worst
+-- the last card of the NEXT pack is forced to be `rarity`. This caps the worst
 -- possible losing streak, no matter how low the weights are.
 --------------------------------------------------------------------------------
 Settings.pity = {
     enabled   = true,
-    threshold = 10,          -- 10th dry pack in a row is guaranteed
+    threshold = 10,          -- 10 dry packs allowed; pack 11 is guaranteed
     rarity    = "Legendary",
 }
 
