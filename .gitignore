@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Maven / Java build output
+target/
+*.class
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# LÖVE packaged builds
+*.love

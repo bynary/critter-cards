@@ -1,0 +1,225 @@
+/* Critter Cards – CWI colors (same palette as the Week 7 JavaFX demo).
+   JavaFX CSS properties start with -fx-. Rarity colors are set in code
+   (Palette.java) because they come from the data. */
+
+.root {
+    -fx-font-size: 13px;
+    -cwi-teal: #004853;
+    -cwi-teal-light: #00707F;
+    -cwi-gold: #F2A900;
+    -fx-accent: -cwi-teal;
+    -fx-focus-color: -cwi-teal-light;
+    -fx-background-color: #F4F7F8;
+}
+
+/* ---------- header ---------- */
+.app-header {
+    -fx-background-color: -cwi-teal;
+    -fx-padding: 12 18 12 18;
+}
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-size: 1.8em;
+    -fx-font-weight: bold;
+}
+.app-subtitle {
+    -fx-text-fill: #CFE3E6;
+}
+
+/* ---------- buttons ---------- */
+.button, .preset-button {
+    -fx-background-color: -cwi-teal;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 6 14 6 14;
+    -fx-cursor: hand;
+}
+.button:hover, .preset-button:hover {
+    -fx-background-color: -cwi-teal-light;
+}
+.button:pressed {
+    -fx-background-color: -cwi-gold;
+    -fx-text-fill: black;
+}
+.big-button {
+    -fx-font-size: 1.15em;
+    -fx-font-weight: bold;
+    -fx-padding: 8 20 8 20;
+}
+.preset-button {
+    -fx-background-color: white;
+    -fx-text-fill: -cwi-teal;
+    -fx-border-color: -cwi-teal;
+    -fx-border-radius: 6;
+}
+.preset-button:selected {
+    -fx-background-color: -cwi-gold;
+    -fx-text-fill: black;
+    -fx-border-color: -cwi-gold;
+}
+/* Restart, top right of the header: same gold as the selected preset */
+.restart-button {
+    -fx-background-color: -cwi-gold;
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+}
+.restart-button:hover {
+    -fx-background-color: #FFC233;
+}
+.restart-button:pressed {
+    -fx-background-color: white;
+    -fx-text-fill: -cwi-teal;
+}
+
+/* ---------- tabs ---------- */
+.tab-pane .tab {
+    -fx-padding: 4 14 4 14;
+}
+.tab-pane .tab:selected {
+    -fx-background-color: -cwi-teal;
+}
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+/* ---------- sidebar ---------- */
+.sidebar {
+    -fx-background-color: white;
+}
+.section {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.1em;
+    -fx-text-fill: -cwi-teal;
+}
+.caption {
+    -fx-text-fill: #666666;
+    -fx-font-size: 0.92em;
+}
+.percent {
+    -fx-font-family: "Menlo", "Consolas", "Monospaced";
+}
+
+/* ---------- open packs ---------- */
+.status {
+    -fx-font-size: 1.05em;
+    -fx-text-fill: -cwi-teal;
+    -fx-padding: 0 0 0 10;
+}
+.status-error {
+    -fx-text-fill: #C0392B;
+    -fx-font-weight: bold;
+}
+.table-felt {
+    -fx-background-color: #DCEBED;
+    -fx-background-radius: 10;
+}
+.card-slot {
+    -fx-border-color: #A9C4C8;
+    -fx-border-style: dashed;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+}
+.card-back {
+    -fx-background-color: -cwi-teal;
+    -fx-background-radius: 10;
+    -fx-border-color: -cwi-gold;
+    -fx-border-width: 3;
+    -fx-border-radius: 10;
+    -fx-border-insets: 6;
+}
+.card-back-mark {
+    -fx-text-fill: -cwi-gold;
+    -fx-font-size: 54px;
+    -fx-font-weight: bold;
+}
+.card-back-name {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}
+.card-front {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-width: 3;
+    -fx-border-radius: 10;
+}
+.card-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 1.05em;
+}
+.card-hp {
+    -fx-text-fill: #C0392B;
+    -fx-font-weight: bold;
+    -fx-font-size: 0.9em;
+}
+.card-ribbon {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 0.85em;
+    -fx-alignment: center;
+    -fx-background-radius: 4;
+    -fx-padding: 2 4 2 4;
+}
+.card-roll {
+    -fx-font-size: 0.8em;
+    -fx-text-fill: #555555;
+}
+.card-roll-pity {
+    -fx-text-fill: #C0392B;
+    -fx-font-weight: bold;
+}
+.new-badge {
+    -fx-background-color: #C0392B;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 0.8em;
+    -fx-padding: 2 6 2 6;
+    -fx-background-radius: 10;
+}
+.panel {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #D5DEE0;
+    -fx-border-radius: 8;
+}
+.pity-bar .bar {
+    -fx-background-color: #D64545;
+}
+.tile {
+    -fx-background-color: white;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-border-width: 2;
+    -fx-padding: 2;
+}
+.tile-name {
+    -fx-font-size: 0.75em;
+}
+.tile-count {
+    -fx-background-color: -cwi-teal;
+    -fx-text-fill: white;
+    -fx-font-size: 0.7em;
+    -fx-padding: 0 4 0 4;
+    -fx-background-radius: 6;
+}
+
+/* ---------- simulate ---------- */
+.summary {
+    -fx-font-size: 1.05em;
+    -fx-text-fill: -cwi-teal;
+    -fx-font-weight: bold;
+}
+.callout {
+    -fx-background-color: #FFF6DB;
+    -fx-border-color: -cwi-gold;
+    -fx-padding: 8 12 8 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+.chart-title {
+    -fx-text-fill: -cwi-teal;
+    -fx-font-weight: bold;
+}
+.settings-scroll, .settings-scroll > .viewport {
+    -fx-background-color: white;
+}
